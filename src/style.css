@@ -1,0 +1,47 @@
+:root {
+  color: #E5E8ED;
+  background: #000000;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  --blue: #6485FF;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+body { margin:0; overflow:hidden; overscroll-behavior:none; }
+canvas:focus-visible {outline:2px solid var(--blue);outline-offset:-2px}
+.field, canvas { position:fixed; inset:0; width:100%; height:100%; }
+canvas { touch-action:none; cursor:crosshair; }
+.notice {position:fixed; top:12vh; right:3vw; font:.7rem var(--mono); background:#171d28; padding:10px}
+@keyframes arrive {
+  from { transform:translateY(100%); opacity:0 }
+  to { transform:translateY(0); opacity:1 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .console {animation:arrive 1.6s cubic-bezier(.42,0,.2,1) both}
+}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.console {
+  position:fixed; bottom:max(1dvh,env(safe-area-inset-bottom)); left:0; right:0;
+  width:min(99vw,960px,95dvh); margin:auto; user-select:none;
+}
+.console svg {display:block; width:100%; height:auto; overflow:visible}
+.control {cursor:pointer; touch-action:manipulation}
+.control[aria-disabled=true] {cursor:default}
+.control:focus-visible,.dial:focus-visible {outline:4px solid #8eafff;outline-offset:3px}
+.control:hover:not([aria-disabled=true]) {filter:brightness(1.09)}
+.cap {transition:transform 90ms, filter 90ms}
+.control:active:not([aria-disabled=true]) .cap,.control[aria-pressed=true] .cap {
+  transform:translateY(6px);filter:brightness(.86)
+}
+.dial {cursor:ns-resize;touch-action:none}
+@keyframes pulse {50%{opacity:.32}}
+.blink {animation:pulse .85s infinite}
+@media(prefers-reduced-motion:reduce){.blink{animation:none}.cap{transition:none}}
+
+@media(max-width:700px) and (orientation:portrait) {
+  .console {width:min(100vw,57dvh)}
+}
+@media(orientation:landscape) and (max-height:520px) {
+  .console {width:min(91vw,117dvh)}
+}
